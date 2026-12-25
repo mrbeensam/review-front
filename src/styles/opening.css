@@ -1,0 +1,20 @@
+/* The overlay lets every click, wheel and touch through to the page; only Skip takes them. */
+.opening { position: fixed; inset: 0; z-index: 50; overflow: hidden; pointer-events: none; transition: opacity 0.3s linear; }
+.opening.is-leaving { opacity: 0; }
+.opening__stage, .opening canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.opening__stage { background: var(--obsidian); }
+/* Fragments of the hero's own words, out of focus, drifting past during the rush. */
+.opening__word { position: absolute; z-index: 1; left: 50%; white-space: nowrap; font-family: var(--display); font-style: italic; line-height: 1; color: var(--ivory); opacity: 0; filter: blur(4px); will-change: transform, opacity; }
+.opening__logo { position: absolute; left: 0; top: 0; max-width: none; border-radius: 50%; opacity: 0; transform-origin: 0 0; }
+.opening__skip { position: absolute; z-index: 2; right: var(--gutter); bottom: 24px; min-height: 44px; background: rgb(8 8 8 / 0.75); pointer-events: auto; }
+
+/* Nothing behind the overlay can be seen, so the film wall is not drawn until the handover. */
+.is-opening:not(.is-ready) .wall { visibility: hidden; }
+
+/* The badge is on its way: the page keeps its places empty until it lands. */
+.is-opening .nav__brand img, .is-opening .hero__badge { visibility: hidden; }
+.is-opening .nav__brand span { opacity: 0; transition: opacity 0.6s var(--ease); }
+.is-opening.is-landing .nav__brand span { opacity: 1; }
+/* When the badge lands in the hero, the small one in the nav fades in beside its name. */
+.is-opening.is-landing:not(.is-to-nav) .nav__brand img { visibility: visible; animation: badge-in 0.8s var(--ease) both; }
+@keyframes badge-in { from { opacity: 0; } }
