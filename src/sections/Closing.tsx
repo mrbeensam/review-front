@@ -2,11 +2,15 @@ import { useRef, type CSSProperties } from 'react'
 import { gsap, useGSAP, NO_REDUCE } from '../animations/gsap.ts'
 import { Heading } from '../components/ui/Heading.tsx'
 import { Poster } from '../components/video/Film.tsx'
-import { films } from '../utils/films.ts'
+import { shown } from '../utils/films.ts'
 
-const arch = films.slice(-9)
+const arch = shown.closing
 
 export function Closing() {
+  return arch.length ? <Arch /> : null
+}
+
+function Arch() {
   const section = useRef<HTMLElement>(null)
 
   useGSAP(

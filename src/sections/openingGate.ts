@@ -1,3 +1,5 @@
+import { films } from '../utils/films.ts'
+
 /**
  * Whether this load of the page shows the opening. Decided once, as the script starts: it plays on
  * every arrival and every reload of the home page, and nothing that happens within the page asks again.
@@ -10,7 +12,7 @@ declare global {
 }
 
 function decide() {
-  if (window.__noOpening || window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden) return false
+  if (!films.length || window.__noOpening || window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden) return false
   if (location.pathname.startsWith('/review/')) return false
   const [entry] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
   const type = entry?.type

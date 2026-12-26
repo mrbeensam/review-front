@@ -25,8 +25,8 @@ A 14.3 second 3D studio-logo opening over the hero, on obsidian, without sound. 
 | 0 to 4.5 | **Rush.** Nine films fill the screen in turn, each flying up over the one before and throwing a shadow on it, with a push-in and a radial stretch that gathers with speed. Slots: 0.9, 0.75, 0.65, 0.55, 0.47, 0.4, 0.33, 0.27, 0.18s. Three blurred hero phrases drift past faintly, one at a time: "Every Experience" (0.4 to 1.8), "Hear It From Them." (1.85 to 3.15), "Real people." (3.2 to 4.4). |
 | 4.35 to 4.95 | The last film fades and proves to be the end wall of a well: the stem of the F. |
 | 4.5 to 8.6 | **Inside.** The camera glides between tall film walls, from the F's stem to the crossing of the swoosh (poses at 4.5, 5.6, 6.5, 7.4, 8.2), then rises out (8.6). At least two walls with different films and the floor stay in view. Shallow focus. |
-| 9.05 to 10.15 | **Close steep view** low over the plate, deep wells below. |
-| 10.65 to 12.15 | **Diagonal.** The whole logo seen at a slant, every film playing. |
+| 9.05 to 10.15 | **Close steep view** low over the plate, deep wells below. All of the lettering is in frame, with the plate's edge above and beside it. |
+| 10.65 to 12.15 | **Diagonal.** The whole plate, rim and all, seen at a slant with every film playing. |
 | 12.15 to 12.85 | **Settle.** The camera comes front-on and the wells close up flush (depth 88 falling to 0). Each well's films merge into one (8.2 to 10.85). From 12.35 the plate turns white, the rim turns teal and the films give way to the artwork's colours. |
 | 12.85 to 13.3 | The supplied image itself fades in over the rendering, aligned to the pixel, and rests. |
 | 13.3 to 14.3 | **Handover.** That image moves to the large hero badge (or the navigation badge where the hero has none) as the hero appears. There is only ever one badge on screen. |
@@ -36,10 +36,20 @@ A 14.3 second 3D studio-logo opening over the hero, on obsidian, without sound. 
 - **Plate.** A round satin plate of finely brushed champagne bronze with a rounded champagne rim, the logo's shapes cut into it as deep wells. Curves are smooth and corners true; each mouth has a small bevel that catches the light. The brushing keeps the same fineness on screen at any distance, so it neither shimmers nor reads as wood grain.
 - **Walls** play films, a different one per stretch, shaded where they meet the floor, with light from the facing film.
 - **Floor.** Dark and polished, mirroring the walls, softer with distance and barely rippled.
-- **Lens.** Lit in linear light with filmic toning, restrained bloom, motion blur by frame accumulation, light vignette and grain, dust motes tinted by the films. All of it lets go as the artwork takes over, so the logo's colours are exact.
+- **Lens.** Lit in linear light with filmic toning, restrained bloom, shallow focus among the walls, motion blur by frame accumulation, light vignette and grain, dust motes tinted by the films. All of it lets go as the artwork takes over, so the logo's colours are exact.
 - No red field, boxed steel letters, comic pages, lens flares, flashes or hard strobing.
 
-The temporary shapes are traced from the artwork; the finished logo is always the artwork. It rests at 78% of the shorter side, at most 640px (its own size).
+The temporary shapes are traced from the artwork; the finished logo is always the artwork.
+
+### Size on screen
+
+The rush and the flight between the walls fill the screen. From there the logo is framed with space around it; the values are named under `openingTokens.frame` in `tokens.ts`.
+
+| | from 768px wide | narrower |
+|---|---|---|
+| Flat logo | 50% of the shorter side, at most 460px | 62%, at most 460px |
+| Close view: the lettering and plate edge fit within | 86% of width, 80% of height | 90%, 70% |
+| Diagonal: the whole plate fits within | 90% of width, 67% of height | 79% of width, 68% of height |
 
 ### When it plays
 

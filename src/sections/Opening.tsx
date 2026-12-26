@@ -5,7 +5,7 @@ import type { Rest } from '../animations/opening/scene.ts'
 import { createGovernor, type Quality } from '../animations/opening/governor.ts'
 import { phoneFrame } from '../animations/opening/camera.ts'
 import { site } from '../data/site.ts'
-import { films } from '../utils/films.ts'
+import { openingFolder, shown } from '../utils/films.ts'
 
 /** Words from the hero, one at a time: text, height on screen (%), size (vw), when, and which way. */
 const fragments = [
@@ -68,7 +68,7 @@ const load = (src: string) => {
 
 /** Nine posters drawn as the atlas is laid out, for when the atlas itself is not to be fetched. */
 async function posterAtlas() {
-  const posters = await Promise.all(Array.from({ length: 9 }, (_, i) => load(films[i % films.length].thumbnail).catch(() => null)))
+  const posters = await Promise.all(Array.from({ length: 9 }, (_, i) => load(shown.opening[i % shown.opening.length].thumbnail).catch(() => null)))
   const canvas = document.createElement('canvas')
   canvas.width = 960
   canvas.height = 540
@@ -149,11 +149,13 @@ export default function Opening({ onReveal, onDone }: { onReveal: () => void; on
 
     async function prepare() {
       const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+      // With Data Saver on, or no footage for these films, their posters stand in.
+      const folder = saveData ? null : openingFolder
       // The 3D engine, the artwork and a first still of the films; all fetched only when it plays.
       const [{ createScene }, logo, still] = await Promise.all([
         import('../animations/opening/scene.ts'),
         load(site.logo.original),
-        saveData ? posterAtlas() : load('/videos/opening/atlas.jpg').catch(posterAtlas),
+        folder ? load(`${folder}atlas.jpg`).catch(posterAtlas) : posterAtlas(),
       ])
       if (over) return
       // A canvas of its own each time: a disposed one cannot be given a new context.
@@ -169,8 +171,8 @@ export default function Opening({ onReveal, onDone }: { onReveal: () => void; on
       })
 
       const size = compact() || ((navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8) < 4 ? 'small' : 'large'
-      const atlas = saveData ? null : footage(`/videos/opening/atlas-${size}.mp4`, true)
-      const rushing = saveData ? null : footage(`/videos/opening/rush-${size}.mp4`, false)
+      const atlas = folder ? footage(`${folder}atlas-${size}.mp4`, true) : null
+      const rushing = folder ? footage(`${folder}rush-${size}.mp4`, false) : null
       cleanups.push(() => {
         atlas?.release()
         rushing?.release()

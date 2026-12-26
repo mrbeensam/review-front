@@ -38,6 +38,10 @@ function Card({ film, hidden }: { film: Review; hidden: boolean }) {
 }
 
 export function Wall() {
+  return films.length ? <Reviews /> : null
+}
+
+function Reviews() {
   const [filter, setFilter] = useState(ALL)
   const [query, setQuery] = useState('')
   const section = useRef<HTMLElement>(null)

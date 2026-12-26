@@ -2,11 +2,12 @@ import { Play } from 'lucide-react'
 import { Heading } from '../components/ui/Heading.tsx'
 import { Frame } from '../components/video/Film.tsx'
 import { useOpenFilm } from '../components/video/OpenFilm.ts'
-import { featuredFilm as film } from '../utils/films.ts'
+import { featuredFilm } from '../utils/films.ts'
 import { timecode } from '../utils/format.ts'
 
 export function Featured() {
   const open = useOpenFilm()
+  const film = featuredFilm
   if (!film) return null
   return (
     <section id="featured" className="section featured" aria-labelledby="featured-title">

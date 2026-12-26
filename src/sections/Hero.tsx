@@ -10,13 +10,15 @@ import { Frame } from '../components/video/Film.tsx'
 import { useOpenFilm } from '../components/video/OpenFilm.ts'
 import { setGroupPaused } from '../components/video/playback.ts'
 import { useReducedMotion } from '../hooks/useMediaQuery.ts'
-import { films } from '../utils/films.ts'
+import { films, shown } from '../utils/films.ts'
 import { site } from '../data/site.ts'
 
-const rows = [0, 1, 2].map((row) => {
-  const own = films.filter((_, index) => index % 3 === row)
-  return own.length >= 3 ? own : films
-})
+const rows = shown.hero.length
+  ? [0, 1, 2].map((row) => {
+      const own = shown.hero.filter((_, index) => index % 3 === row)
+      return own.length >= 3 ? own : shown.hero
+    })
+  : []
 
 function Row({ items, row, paused }: { items: Review[]; row: number; paused: boolean }) {
   const open = useOpenFilm()
@@ -103,21 +105,23 @@ export function Hero({ covered, onReplay }: { covered: boolean; onReplay: () => 
         <p className="hero__description">
           Discover genuine experiences, honest feedback, and inspiring stories shared by the people themselves.
         </p>
-        <div className="hero__actions">
-          <a className="button button--primary" href="#reels">
-            Watch Their Stories
-          </a>
-          <a className="button button--ghost" href="#reviews">
-            Explore All Reviews
-          </a>
-        </div>
+        {films.length > 0 && (
+          <div className="hero__actions">
+            <a className="button button--primary" href="#reels">
+              Watch Their Stories
+            </a>
+            <a className="button button--ghost" href="#reviews">
+              Explore All Reviews
+            </a>
+          </div>
+        )}
       </div>
-      {!reduced && (
+      {!reduced && films.length > 0 && (
         <IconButton className="hero__replay" label="Replay opening" onClick={onReplay}>
           <RotateCcw aria-hidden />
         </IconButton>
       )}
-      {!reduced && (
+      {!reduced && films.length > 0 && (
         <IconButton
           className="hero__pause"
           label={paused ? 'Play the film wall' : 'Pause the film wall'}

@@ -1006,8 +1006,7 @@ for (const channel of channels) {
         const size = Math.round(Math.min(900 * vmin, max))
         const rest = { size, x: Math.round((width - size) / 2), y: Math.round((900 - size) / 2) }
         const plain = await browser.newPage({ viewport: { width: size, height: size } })
-        await plain.goto(`${base}/branding/nfskills-original.png`)
-        await plain.setContent(`<body style="margin:0;background:#080808"><img src="${base}/branding/nfskills-original.png" style="display:block;width:${size}px;height:${size}px"></body>`)
+                await plain.setContent(`<body style="margin:0;background:#080808"><img src="${base}/branding/nfskills-original.png" style="display:block;width:${size}px;height:${size}px"></body>`)
         await plain.locator('img').evaluate((img) => img.decode())
         const reference = await plain.screenshot()
         await plain.close()
@@ -1094,15 +1093,16 @@ for (const channel of channels) {
 
       test('the films move inside the wells', async () => {
         const { page, seek } = await clocked()
-        await seek(10.9)
-        const film = (action) => page.evaluate((a) => window.__films().forEach((v) => v[a]()), action)
+        await seek(11.2) // where the camera all but stands still
+        const film = (action) => page.evaluate((a) => window.__films().forEach((v) => v.src.includes('atlas') && v[a]()), action)
         const frame = async (pause) => {
           await new Promise((done) => setTimeout(done, pause))
           await page.clock.runFor(16)
-          return png(await page.screenshot({ clip: { x: 420, y: 150, width: 600, height: 600 } }))
+          return png(await page.screenshot({ clip: { x: 500, y: 160, width: 460, height: 490 } }))
         }
-        assert.equal(await page.evaluate(() => window.__films().length), 1, 'one video, not nine')
+        assert.equal(await page.evaluate(() => window.__films().filter((v) => v.src.includes('atlas')).length), 1, 'one video for the walls, not nine')
         await film('pause')
+        await frame(300) // the picture on screen may still be the one from before the pause
         const still = [await frame(300), await frame(1200)]
         await film('play')
         const playing = [await frame(300), await frame(1200)]

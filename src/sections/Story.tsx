@@ -7,12 +7,10 @@ import { Frame, Poster, Preview } from '../components/video/Film.tsx'
 import { useOpenFilm } from '../components/video/OpenFilm.ts'
 import { setGroupPaused } from '../components/video/playback.ts'
 import { useReducedMotion } from '../hooks/useMediaQuery.ts'
-import { aspect, featuredFilm, films } from '../utils/films.ts'
+import { aspect, shown } from '../utils/films.ts'
 import { timecode } from '../utils/format.ts'
 
-const others = films.filter((film) => film !== featuredFilm)
-// Spread the picks across the collection.
-const steps = (others.length ? others : films).filter((_, i, all) => i % Math.max(1, Math.floor(all.length / 4)) === 0).slice(0, 4)
+const steps = shown.stories
 
 export function Story() {
   const open = useOpenFilm()
@@ -25,6 +23,7 @@ export function Story() {
 
   useGSAP(
     () => {
+      if (!steps.length) return
       gsap.utils.toArray<HTMLElement>('.story__step').forEach((step, index) => {
         ScrollTrigger.create({
           trigger: step,

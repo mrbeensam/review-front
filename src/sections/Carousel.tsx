@@ -8,10 +8,16 @@ import { Frame } from '../components/video/Film.tsx'
 import { useOpenFilm } from '../components/video/OpenFilm.ts'
 import { setGroupPaused } from '../components/video/playback.ts'
 import { useReducedMotion } from '../hooks/useMediaQuery.ts'
-import { films } from '../utils/films.ts'
+import { shown } from '../utils/films.ts'
 import { prefersReducedMotion } from '../utils/media.ts'
 
+const films = shown.carousel
+
 export function Carousel() {
+  return films.length ? <Strip /> : null
+}
+
+function Strip() {
   const open = useOpenFilm()
   const [paused, setPaused] = useState(false)
   const reduced = useReducedMotion()

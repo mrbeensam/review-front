@@ -5,12 +5,10 @@ import { IconButton } from '../components/ui/IconButton.tsx'
 import { Poster } from '../components/video/Film.tsx'
 import { ShareButton } from '../components/video/ShareButton.tsx'
 import { toggleFullscreen, useFilmPlayer } from '../components/video/useFilmPlayer.ts'
-import { films } from '../utils/films.ts'
+import { shown } from '../utils/films.ts'
 import { timecode } from '../utils/format.ts'
 
-const files = films.filter((film) => film.source.type === 'file')
-const portraits = files.filter((film) => film.orientation === 'portrait')
-const reels = portraits.length >= 3 ? portraits : files
+const reels = shown.reels
 const srcOf = (index: number) => (reels[index].source as { src: string }).src
 
 export function Reels() {
